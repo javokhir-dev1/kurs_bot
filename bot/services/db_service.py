@@ -169,7 +169,7 @@ async def get_lesson(session: AsyncSession, lesson_id: int) -> Optional[Lesson]:
 
 async def create_lesson(session: AsyncSession, course_id: int, title: str, description: str,
                          video_file_id: Optional[str], pdf_file_id: Optional[str],
-                         zip_file_id: Optional[str]) -> Lesson:
+                         zip_file_id: Optional[str], teacher_advice: Optional[str] = None) -> Lesson:
     # determine next order number
     result = await session.execute(
         select(func.max(Lesson.order_number)).where(Lesson.course_id == course_id)
@@ -182,6 +182,7 @@ async def create_lesson(session: AsyncSession, course_id: int, title: str, descr
         video_file_id=video_file_id,
         pdf_file_id=pdf_file_id,
         zip_file_id=zip_file_id,
+        teacher_advice=teacher_advice,
         order_number=max_order + 1,
     )
     session.add(lesson)

@@ -119,9 +119,9 @@ def lesson_view_keyboard(lesson: Lesson, lessons: Sequence[Lesson], course_id: i
 
     file_row = []
     if lesson.pdf_file_id:
-        file_row.append(InlineKeyboardButton(text="⬇️ Taqdimot (PDF)", callback_data=f"file:pdf:{lesson.id}"))
+        file_row.append(InlineKeyboardButton(text="📄 Darsga oid fayllar", callback_data=f"file:pdf:{lesson.id}"))
     if lesson.zip_file_id:
-        file_row.append(InlineKeyboardButton(text="⬇️ Qo'shimcha fayl", callback_data=f"file:zip:{lesson.id}"))
+        file_row.append(InlineKeyboardButton(text="📄 Darsga oid fayllar", callback_data=f"file:zip:{lesson.id}"))
     if file_row:
         kb.row(*file_row)
 
@@ -134,7 +134,7 @@ def lesson_view_keyboard(lesson: Lesson, lessons: Sequence[Lesson], course_id: i
         kb.row(*nav)
 
     page = idx // LESSONS_PER_PAGE
-    kb.row(InlineKeyboardButton(text="📑 Barcha darslarga qaytish", callback_data=f"lessons:{course_id}:{page}"))
+    kb.row(InlineKeyboardButton(text="🔙 Barcha darslarga qaytish", callback_data=f"lessons:{course_id}:{page}"))
     return kb.as_markup()
 
 

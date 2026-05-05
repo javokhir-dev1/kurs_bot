@@ -26,9 +26,12 @@ class AdminStates(StatesGroup):
     waiting_course_title = State()
     waiting_course_desc = State()
     waiting_course_price = State()
+    waiting_edit_course_info = State()
+    waiting_edit_course_price = State()
     
     waiting_lesson_video = State()
     waiting_lesson_text = State()
+    waiting_lesson_advice = State()
     waiting_lesson_files = State()
     
     waiting_search_user = State()
@@ -193,8 +196,19 @@ async def admin_course_actions(callback: CallbackQuery, state: FSMContext, sessi
         text = f"📑 Kursdagi darslar ({len(lessons)} ta):\n\n"
         await callback.message.edit_text(text, reply_markup=admin_lessons_keyboard(lessons, course_id))
 
-    elif action in ["edit_title", "edit_price"]:
-        await callback.answer("Tez kunda! Hozircha dars qo'shishni ishlating.", show_alert=True)
+    elif action == "edit_title":
+        course_id = int(parts[2])
+        await state.update_data(edit_course_id=course_id)
+        await state.set_state(AdminStates.waiting_edit_course_info)
+        await callback.message.answer("✏️ Kursning yangi nomi va ma'lumotlarini qatorlarga ajratib (Enter bilan) yozing:\n1-qator: Nomi\nQolgan qatorlar: Ma'lumot (description)", reply_markup=admin_main_keyboard())
+        await callback.answer()
+
+    elif action == "edit_price":
+        course_id = int(parts[2])
+        await state.update_data(edit_course_id=course_id)
+        await state.set_state(AdminStates.waiting_edit_course_price)
+        await callback.message.answer("💰 Kursning yangi narxini raqamlarda kiriting (bepul bo'lsa 0 yozing):", reply_markup=admin_main_keyboard())
+        await callback.answer()
 
 @router.callback_query(F.data.startswith("alesson:"))
 async def admin_lesson_actions(callback: CallbackQuery, state: FSMContext, session: AsyncSession):
@@ -232,6 +246,17 @@ async def lesson_video_received(message: Message, state: FSMContext):
 @router.message(AdminStates.waiting_lesson_text)
 async def lesson_title_received(message: Message, state: FSMContext):
     await state.update_data(title=message.text)
+    await state.set_state(AdminStates.waiting_lesson_advice)
+    await message.answer("Dars uchun Ustoz maslahatini yuboring (masalan: Ushbu dars bo'yicha mashqlarni bajarishni unutmang!). Yo'q bo'lsa /skip deb yozing:")
+
+@router.message(AdminStates.waiting_lesson_advice)
+async def lesson_advice_received(message: Message, state: FSMContext):
+    msg_text = message.text or ""
+    if msg_text and msg_text != "/skip":
+        await state.update_data(teacher_advice=msg_text)
+    else:
+        await state.update_data(teacher_advice=None)
+        
     await state.set_state(AdminStates.waiting_lesson_files)
     await message.answer("Dars uchun qoshimcha fayllar (masalan source kod, PDF, yoki qo'shimcha matn) bo'lsa yuklang. Yo'q bo'lsa /skip deb yozing:")
 
@@ -242,6 +267,7 @@ async def lesson_files_received(message: Message, state: FSMContext, session: As
     video_id = data.get("video_file_id")
     title = data.get("title")
     desc = data.get("desc_link", "")
+    teacher_advice = data.get("teacher_advice")
     
     msg_text = message.text or message.caption or ""
     if msg_text and msg_text != "/skip":
@@ -255,7 +281,7 @@ async def lesson_files_received(message: Message, state: FSMContext, session: As
         else:
             zip_id = message.document.file_id # any other file goes to zip
             
-    await create_lesson(session, course_id, title, desc.strip(), video_id, pdf_id, zip_id)
+    await create_lesson(session, course_id, title, desc.strip(), video_id, pdf_id, zip_id, teacher_advice)
     await state.clear()
     await message.answer("✅ Dars muvaffaqiyatli qo'shildi! Kurslar bo'limidan ko'rishingiz mumkin.", reply_markup=admin_main_keyboard())
 
@@ -279,6 +305,50 @@ async def new_course_price(message: Message, state: FSMContext, session: AsyncSe
         await create_course(session, data['title'], data['desc'], price)
         await state.clear()
         await message.answer("✅ Kurs muvaffaqiyatli yaratildi!", reply_markup=admin_main_keyboard())
+    except ValueError:
+        await message.answer("Faqat raqam kiriting!")
+
+@router.message(AdminStates.waiting_edit_course_info)
+async def process_edit_course_info(message: Message, state: FSMContext, session: AsyncSession):
+    data = await state.get_data()
+    course_id = data.get("edit_course_id")
+    
+    parts = message.text.split("\n", 1)
+    new_title = parts[0].strip()
+    new_desc = parts[1].strip() if len(parts) > 1 else ""
+    
+    await update_course(session, course_id, title=new_title, description=new_desc)
+    await state.clear()
+    
+    course = await get_course(session, course_id)
+    text = (
+        f"⚙️ Kurs sozlamalari: {course.title}\n"
+        f"Holati: {'Faol ✅' if course.is_active else 'Nofaol 🛑'}\n"
+        f"Narxi: {course.price:,} so'm\n\n"
+        f"Nimani o'zgartiramiz?"
+    )
+    await message.answer("✅ Kurs ma'lumotlari yangilandi!")
+    await message.answer(text, reply_markup=admin_course_detail_keyboard(course.id, course.is_active))
+
+@router.message(AdminStates.waiting_edit_course_price)
+async def process_edit_course_price(message: Message, state: FSMContext, session: AsyncSession):
+    data = await state.get_data()
+    course_id = data.get("edit_course_id")
+    
+    try:
+        new_price = int(message.text)
+        await update_course(session, course_id, price=new_price)
+        await state.clear()
+        
+        course = await get_course(session, course_id)
+        text = (
+            f"⚙️ Kurs sozlamalari: {course.title}\n"
+            f"Holati: {'Faol ✅' if course.is_active else 'Nofaol 🛑'}\n"
+            f"Narxi: {course.price:,} so'm\n\n"
+            f"Nimani o'zgartiramiz?"
+        )
+        await message.answer("✅ Kurs narxi yangilandi!")
+        await message.answer(text, reply_markup=admin_course_detail_keyboard(course.id, course.is_active))
     except ValueError:
         await message.answer("Faqat raqam kiriting!")
 
@@ -318,6 +388,17 @@ async def search_user_handler(message: Message, state: FSMContext, session: Asyn
 async def admin_back_btn(callback: CallbackQuery):
     await callback.message.delete()
     await callback.message.answer("Boshqaruv paneli:", reply_markup=admin_main_keyboard())
+
+@router.callback_query(F.data == "admin:courses")
+async def admin_courses_btn(callback: CallbackQuery, session: AsyncSession):
+    if not is_admin(callback.from_user.id): return
+    courses = await get_all_courses_admin(session)
+    text = "📚 Kurslarni boshqarish bo'limi.\nQuyidagilardan birini tanlang yoki yangi kurs qo'shing:"
+    try:
+        await callback.message.edit_text(text, reply_markup=admin_courses_keyboard(courses))
+    except Exception:
+        await callback.message.delete()
+        await callback.message.answer(text, reply_markup=admin_courses_keyboard(courses))
 
 
 # 4. XABARNOMA (BROADCAST)

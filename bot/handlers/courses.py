@@ -123,13 +123,19 @@ async def show_lessons_list(callback: CallbackQuery, session: AsyncSession):
         text += f"{lesson.order_number}. {lesson.title}\n"
     text += "\nDarsni boshlash uchun raqamini tanlang:"
 
-    try:
-        await callback.message.edit_text(
-            text,
-            reply_markup=lessons_list_keyboard(lessons, course_id, page)
-        )
-    except Exception:
-        pass
+    markup = lessons_list_keyboard(lessons, course_id, page)
+
+    if callback.message.video or callback.message.photo or callback.message.document:
+        try:
+            await callback.message.delete()
+        except Exception:
+            pass
+        await callback.message.answer(text, reply_markup=markup)
+    else:
+        try:
+            await callback.message.edit_text(text, reply_markup=markup)
+        except Exception:
+            pass
     await callback.answer()
 
 
@@ -152,11 +158,11 @@ async def show_lesson(callback: CallbackQuery, session: AsyncSession):
 
     lessons = await get_lessons_for_course(session, lesson.course_id)
 
+    advice_text = lesson.teacher_advice if lesson.teacher_advice else "Video davomida yozilgan kodlarni o'zingiz ham yozib ko'ring. Faqat tomosha qilish yetarli emas!"
     caption = (
         f"<b>{lesson.order_number}-Dars: {lesson.title}</b>\n\n"
         f"📝 <b>Izoh:</b>\n{lesson.description or ''}\n\n"
-        f"💡 <b>Ustoz maslahati:</b>\n"
-        f"Video davomida yozilgan kodlarni o'zingiz ham yozib ko'ring. Faqat tomosha qilish yetarli emas!"
+        f"💡 <b>Ustoz maslahati:</b>\n{advice_text}"
     )
 
     reply_markup = lesson_view_keyboard(lesson, lessons, lesson.course_id)

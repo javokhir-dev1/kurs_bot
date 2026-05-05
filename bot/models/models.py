@@ -60,6 +60,7 @@ class Lesson(Base):
     video_file_id: Mapped[Optional[str]] = mapped_column(String(512), nullable=True)
     pdf_file_id: Mapped[Optional[str]] = mapped_column(String(512), nullable=True)
     zip_file_id: Mapped[Optional[str]] = mapped_column(String(512), nullable=True)
+    teacher_advice: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     order_number: Mapped[int] = mapped_column(Integer, default=0)
 
     course: Mapped["Course"] = relationship(back_populates="lessons")

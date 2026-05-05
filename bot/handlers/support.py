@@ -33,16 +33,15 @@ Guruhga a'zo bo'lish ixtiyoriy, lekin yangiliklar uchun tavsiya etiladi."""
 class SupportStates(StatesGroup):
     waiting_message = State()
 
-
 @router.message(F.text == "☎️ Aloqa / Yordam")
 async def show_support(message: Message):
     text = (
         "☎️ Aloqa va Texnik Yordam\n\n"
         "Agar sizda platforma bo'yicha savollar, to'lov bilan bog'liq muammolar yoki "
         "takliflar bo'lsa, biz bilan bog'laning.\n\n"
-        "🧑‍💻 Admin: @javokhir_dev_admin\n"
-        "🌐 Rasmiy kanal: @javokhir_dev\n"
-        "💬 Savol-javob guruhi: @javokhir_dev_community\n\n"
+        "🧑‍💻 Admin: @Javokhir00\n"
+        "🌐 Rasmiy kanal: @javokhxirr\n"
+        "💬 Savol-javob guruhi: @javokhir_chat\n\n"
         "Shuningdek, savolingizni to'g'ridan-to'g'ri shu yerda botga yozib yuborishingiz mumkin, "
         "biz tez orada javob beramiz."
     )

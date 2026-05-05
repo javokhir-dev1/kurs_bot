@@ -1,0 +1,42 @@
+JAVOKHIR.DEV Loyihasi: Backend va Ichki Arxitektura (Python & aiogram)
+Ushbu hujjat UI/UX qismi tayyor bo'lgan Telegram LMS botining orqa foni (Backend), ma'lumotlar bazasi (Database) va tizim arxitekturasini Python va aiogram yordamida to'g'ri qurish bo'yicha tavsiyalarni o'z ichiga oladi.
+1. Texnologiyalar Steki (Tech Stack)
+Loyihani Python ekotizimida qurish uchun quyidagi zamonaviy va asinxron (async) kutubxonalardan foydalanish tavsiya etiladi:
+●	Dasturlash tili: Python 3.10+ (Type hints - qat'iy tiplash bilan yozish xatoliklarni kamaytiradi).
+●	Bot Framework: aiogram 3.x (Eng zamonaviy, to'liq asinxron va O'rta Osiyoda eng mashhur bot kutubxonasi).
+●	Ma'lumotlar bazasi (DB): PostgreSQL (Foydalanuvchilar, kurslar va to'lovlarni xavfsiz saqlash uchun eng ishonchli relyatsion baza).
+●	ORM va Migratsiya: SQLAlchemy 2.0 (Asinxron rejimda) va bazadagi o'zgarishlarni boshqarish uchun Alembic. Muqobil variant sifatida Tortoise ORM ishlatsa ham bo'ladi (u ancha sodda).
+●	Kesh va FSM (Holat): Redis (aiogram dagi holatlarni - states xavfsiz va tez saqlash uchun RedisStorage ishlatiladi).
+2. Holatni Boshqarish (State Management / aiogram FSM)
+Aiogram'ning eng kuchli tomonlaridan biri bu uning ichki FSM (Finite State Machine) tizimidir. Admin dars qo'shishi yoki o'quvchi skrinshot yuborishi kabi ko'p qadamli ishlarni qisqa kod bilan amalga oshirish mumkin.
+Qanday ishlaydi?
+1.	Siz StatesGroup yordamida holatlarni yaratib olasiz (Masalan: class Payment(StatesGroup): waiting_for_receipt = State()).
+2.	O'quvchi "Kursni sotib olish" ni bosganda uning holatini await state.set_state(Payment.waiting_for_receipt) qilasiz.
+3.	Foydalanuvchi rasm yuborganda, aiogram faqat shu holatdagi foydalanuvchilarning rasmini ushlab oladigan maxsus handler'ga (masalan: @router.message(Payment.waiting_for_receipt, F.photo)) yuboradi. Rasm qabul qilingach, await state.clear() orqali holat tozalanadi.
+3. Fayllar va Videolar bilan ishlash (Eng muhim qism)
+Telegram'da katta videolarni (darslarni) bot orqali har safar serverdan yuklab yuborish noto'g'ri va botni qotirib qo'yadi.
+To'g'ri Yechim (File ID tizimi):
+1.	O'zingiz uchun bitta "Yashirin (Private) Baza Kanal" oching.
+2.	Dars videolarini o'sha kanalga yuklang yoki admin panel orqali botga yuboring.
+3.	Bot o'sha videoning Telegramdagi yagona ID kodini (message.video.file_id) olib, PostgreSQL bazasiga matn sifatida saqlab qo'yadi.
+4.	O'quvchi darsni ko'rmoqchi bo'lganda, bot serverdan videoni qidirmaydi, shunchaki await message.answer_video(video=baza_file_id) buyrug'ini beradi. Telegram videoni o'zining serveridan yuboradi, sizning serveringizga hech qanday og'irlik tushmaydi.
+4. Ma'lumotlar Bazasi Strukturasi (ERD)
+PostgreSQL uchun SQLAlchemy yordamida yoziladigan minimal jadvallar tuzilmasi:
+●	users: id, telegram_id (BigInteger), name, phone, role (String: user/admin), joined_at (DateTime).
+●	courses: id, title, description, price (Integer: 0 bo'lsa bepul), is_active (Boolean).
+●	lessons: id, course_id (ForeignKey), title, description, video_file_id (String), order_number (Integer).
+●	user_courses (M-to-M): user_id, course_id, status (active/completed).
+●	payments: id, user_id, course_id, amount, receipt_photo_id, status (pending/approved/rejected), created_at.
+5. Xavfsizlik va Qaroqchilarga qarshi (Anti-Piracy)
+Kurslaringiz tarqalib ketmasligi uchun aiogram imkoniyatlaridan foydalanamiz:
+●	Kontentni himoyalash: Xabar yoki video yuborayotganda parametrga protect_content=True ni qo'shing. Bu foydalanuvchiga videoni birovga yuborish (forward), yuklab olish yoki ekranni yozib olishni (screen record) taqiqlaydi.
+●	Aiogram Middleware: Maxsus CheckAccessMiddleware yozamiz. Har safar foydalanuvchi "Darsni ko'rish" tugmasini bosganda (callback_query), middleware ishga tushadi, bazadan o'quvchini ruxsati bor yoki yo'qligini tekshiradi va ruxsati bo'lsagina darsni ko'rsatadi. Bu bot xavfsizligini 100% ta'minlaydi.
+6. Serverga Yuklash (Deployment)
+●	Webhook yoki Polling: Boshlanishida polling ishlatsangiz bo'ladi. Lekin haqiqiy production'ga chiqqanda Aiohttp yoki FastAPI yordamida Webhook o'rnating. Bu botning qotib qolmasligini kafolatlaydi.
+●	Server (VPS/VDS): Ubuntu 22.04 OT o'rnatilgan VPS (Hetzner, DigitalOcean yoki mahalliy provayderlar).
+●	Docker: Butun loyihani (Bot, PostgreSQL, Redis) bitta docker-compose.yml fayliga o'rang. Bu server o'chib yonsa ham tizim avtomatik qayta ishlashini va kompyuteringizdagi muhit serverda ham xatosiz ishlashini ta'minlaydi.
+7. Kelajak uchun (To'lov Tizimlari API)
+Hozirgi dizaynda to'lovlar skrinshot orqali tasdiqlanadi. Loyiha kengaygach:
+●	Aiogram botingiz yoniga bitta kichik FastAPI ilovasini ham qo'shasiz.
+●	Ushbu FastAPI ilova Payme, Click yoki Uzum Pay dan to'lov haqidagi ma'lumotlarni (webhook) qabul qiladi.
+●	Pul tushishi bilan baza yangilanadi va aiogram bot o'quvchiga avtomatik ravishda "To'lovingiz tasdiqlandi, darslar ochildi!" degan xabarni admin ishtirokisiz yuboradi.

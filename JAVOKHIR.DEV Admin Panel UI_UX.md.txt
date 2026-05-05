@@ -1,0 +1,109 @@
+JAVOKHIR.DEV O'quv Platformasi - Admin Panel UI/UX va Dizayn Hujjati
+Ushbu hujjat JAVOKHIR.DEV telegram botining Admin Panel qismi uchun mo'ljallangan. Bu bo'limlarga faqat tizimga kiritilgan maxsus Telegram ID'ga ega foydalanuvchilar (Adminlar) kira oladi.
+1. Admin Panelga Kirish
+Admin botga /admin buyrug'ini yuborganda ishga tushadi (Tizim foydalanuvchi ID'sini tekshiradi).
+Matn (Text):
+Assalomu alaykum, Xo'jayin! 👨‍💻
+JAVOKHIR.DEV boshqaruv paneliga xush kelibsiz.
+📊 Bugungi qisqacha statistika:
+●	Jami o'quvchilar: 1,245 ta (+12 bugun)
+●	Faol kurslar: 5 ta
+●	Tasdiqlanmagan to'lovlar: 3 ta 🟢
+●	Yangi savollar/murojaatlar: 5 ta 🟢
+Kerakli bo'limni tanlang:
+Tugmalar (Reply Keyboard - 2x2 qator):
+[ 💳 To'lovlarni boshqarish ] [ 📚 Kurslar va Darslar ]
+[ 👥 O'quvchilar bazasi ] [ ✉️ Xabarnoma (Broadcast) ]
+[ 💬 Savol-javoblar (Support) ] [ ⚙️ Bosh sozlamalar ]
+2. 💳 To'lovlarni Boshqarish (Kutilayotgan to'lovlar)
+Asosiy menyudan "To'lovlarni boshqarish" tanlanganda. (Foydalanuvchi yuborgan skrinshotlar shu yerga tushadi).
+Matn (Text):
+O'quvchi yuborgan to'lov cheki (rasm) bilan birga keladi:
+Yangi to'lov so'rovi! 🔔
+👤 O'quvchi: @username (ID: 987654321, Ismi: Alisher)
+📘 Kurs: Node.js va Microservislar
+💰 Summa: 450,000 so'm
+📅 Sana: 12.05.2023 | 14:30
+To'lovni tasdiqlaysizmi?
+Tugmalar (Inline Keyboard):
+[ ✅ Tasdiqlash va Kursni ochish ]
+[ ❌ Rad etish ]
+[ ⬅️ Oldingi ] [ 1 / 3 ta kutilmoqda ] [ Keyingi ➡️ ]
+Agar "Rad etish" bosilsa:
+Bot admindan rad etish sababini yozishni so'raydi (Masalan: "Rasm xira" yoki "Pul kelib tushmagan"). Sabab yozilgach, o'quvchiga avtomatik xabar ketadi.
+3. 📚 Kurslar va Darslar Bo'limi
+Platformadagi kurslarni qo'shish, o'chirish yoki darslarni tahrirlash.
+Matn (Text):
+📚 Kurslarni boshqarish bo'limi.
+Quyidagilardan birini tanlang yoki yangi kurs qo'shing:
+1️⃣ Node.js va Microservislar (Pullik, 35 ta dars)
+2️⃣ Telegram Bot yaratish asoslari (Bepul, 12 ta dars)
+Tugmalar (Inline Keyboard):
+[ ➕ Yangi kurs yaratish ]
+[ 1 ] [ 2 ]
+[ 🔙 Admin Menyuga qaytish ]
+3.1. Kursni tahrirlash (Masalan [ 1 ] bosilganda)
+Matn (Text):
+⚙️ Kurs sozlamalari: Node.js va Microservislar
+Holati: Faol ✅
+Narxi: 450,000 so'm
+Nimani o'zgartiramiz?
+Tugmalar (Inline Keyboard):
+[ 📑 Darslarni ko'rish/qo'shish ] [ ✏️ Nomini/Ma'lumotini o'zgartirish ]
+[ 💰 Narxini o'zgartirish ] [ 🛑 Kursni yashirish (Nofaol qilish) ]
+[ 🔙 Kurslar ro'yxatiga qaytish ]
+3.2. Dars qo'shish (Yangi video yuklash)
+Admin "Darslarni ko'rish/qo'shish" -> "➕ Yangi dars qo'shish" ni bosganda.
+Jarayon (User Flow):
+1.	Bot: "Dars uchun videoni botga yuboring."
+2.	Admin video yuboradi.
+3.	Bot: "Endi dars uchun sarlavha va izoh yozing (HTML format qabul qilinadi)."
+4.	Admin matn yuboradi.
+5.	Bot: "Qo'shimcha fayllar bormi? (PDF, ZIP kabi). Agar bo'lmasa 'O'tkazib yuborish' ni bosing."
+6.	Bot: "✅ Dars muvaffaqiyatli saqlandi va kursga qo'shildi!"
+4. 👥 O'quvchilar Bazasi (CRM)
+Foydalanuvchilar bilan ishlash, ularga bepul ruxsat berish yoki bloklash.
+Matn (Text):
+👥 O'quvchilarni qidirish.
+Iltimos, o'quvchining ID raqamini, telefon raqamini yoki @username'ini yuboring.
+Admin "987654321" yuborganda chiqadigan oyna:
+Matn (Text):
+👤 Topilgan o'quvchi:
+Ism: Alisher
+Username: @alisher_dev
+Telefon: +998901234567
+Ro'yxatdan o'tgan: 10.05.2023
+Xarid qilgan kurslari:
+●	Bepul: Git va GitHub (Tugallagan)
+●	Pullik: Yo'q
+Tugmalar (Inline Keyboard):
+[ 🎁 Kursni bepul ochib berish ]
+[ ✉️ Shaxsiy xabar yozish ]
+[ 🚫 O'quvchini bloklash ]
+[ 🔙 Qidiruvga qaytish ]
+5. ✉️ Xabarnoma (Broadcast)
+Barcha foydalanuvchilarga yoki ma'lum bir kurs o'quvchilariga reklama/elon yuborish.
+Matn (Text):
+✉️ Ommaviy xabarnoma yuborish bo'limi.
+Kimlarga xabar yubormoqchisiz?
+Tugmalar (Inline Keyboard):
+[ 👥 Barcha foydalanuvchilarga (1,245 ta) ]
+[ 🎯 Faqat kurs sotib olganlarga (150 ta) ]
+[ 🆓 Faqat bepul o'qiydiganlarga (1,095 ta) ]
+Kategoriya tanlangandan so'ng:
+Matn (Text):
+Yuboriladigan xabarni (rasm, video yoki matn) shu yerga yuboring. Xabaringiz barchaga siz yuborgan ko'rinishda boradi.
+Admin xabar yuborgach:
+Matn (Text):
+Tasdiqlaysizmi? Ushbu xabar 1,245 kishiga yuboriladi.
+Tugmalar (Inline Keyboard): [ ✅ Yuborish ] [ ❌ Bekor qilish ]
+6. 💬 Savol-javoblar (Support)
+Foydalanuvchilar "☎️ Aloqa" bo'limidan yozgan xabarlarga javob berish.
+Matn (Text):
+Yangi murojaat! 📩
+👤 Kimdan: @username (ID: 111222333)
+💬 Xabar: "Assalomu alaykum, Node.js kursidagi 5-dars videosi menda ochmayapti, yordam bera olasizmi?"
+Tugmalar (Inline Keyboard):
+[ ✍️ Javob yozish ] [ ✅ Hal qilindi (Yopish) ]
+Agar "Javob yozish" bosilsa:
+Bot admindan matn kutadi. Yozilgan matn to'g'ridan-to'g'ri foydalanuvchi botiga JAVOKHIR.DEV nomidan yetkaziladi.

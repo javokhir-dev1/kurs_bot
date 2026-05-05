@@ -1,0 +1,189 @@
+JAVOKHIR.DEV O'quv Platformasi - To'liq UI/UX va Dizayn Hujjati
+Ushbu hujjat Telegram bot orqali ishlovchi JAVOKHIR.DEV ta'lim platformasining barcha ekranlari, tugmalari, matnlari va foydalanuvchi yo'lini (User Flow) batafsil tasvirlaydi.
+1. Ro'yxatdan o'tish (Onboarding)
+Foydalanuvchi botni birinchi marta ishga tushirganda yoki /start bosganda.
+Matn (Text):
+Assalomu alaykum! 🖐 
+JAVOKHIR.DEV rasmiy o'quv platformasiga xush kelibsiz!
+
+Darslarni boshlash va kurslardan foydalanish uchun telefon raqamingizni tasdiqlashingiz kerak.
+Iltimos, pastdagi "📱 Raqamni yuborish" tugmasini bosing.
+
+Tugmalar (Reply Keyboard - pastki menyu):
+●	[ 📱 Raqamni yuborish ] (Bu tugma request_contact=true parametriga ega bo'lishi shart).
+2. Asosiy Menyu (Main Menu)
+Telefon raqam yuborilgach yoki ro'yxatdan o'tgan foydalanuvchi qayta kirganda ko'rinadigan doimiy menyu.
+Matn (Text):
+Muvaffaqiyatli ro'yxatdan o'tdingiz! 🎉
+
+Asosiy menyudasiz. Kerakli bo'limni tanlang:
+
+Tugmalar (Reply Keyboard - 2x2 qator):
+●	[ 📚 Barcha kurslar ] [ 💼 Mening kurslarim ]
+●	[ 👤 Profil va Sozlamalar ] [ ☎️ Aloqa / Yordam ]
+3. 📚 Barcha kurslar Bo'limi
+Asosiy menyudan "Barcha kurslar" tugmasi bosilganda ko'rinadigan ro'yxat. Bu ro'yxatda platformadagi barcha kurslar tartib bilan chiqadi.
+Matn (Text):
+📚 Platformamizdagi barcha kurslar ro'yxati:
+
+1️⃣ Node.js va Microservislar [💎 Pullik - 450,000 so'm]
+2️⃣ Telegram Bot yaratish asoslari [🆓 Bepul]
+3️⃣ React.js va Next.js [💎 Pullik - 500,000 so'm]
+4️⃣ Git va GitHub sirlari [🆓 Bepul]
+5️⃣ JavaScript Dasturlash Asoslari [💎 Pullik - 300,000 so'm]
+
+Batafsil ma'lumot olish uchun pastdagi raqamlardan birini tanlang:
+
+Tugmalar (Inline Keyboard):
+●	[ 1 ] [ 2 ] [ 3 ] [ 4 ] [ 5 ]
+●	[ ⬅️ Oldingi ] [ 1 / 3 ] [ Keyingi ➡️ ] (Agar kurslar ko'p bo'lsa)
+4. Kurs Haqida Ma'lumot (Course Details)
+Holat A: Kurs Bepul bo'lsa (Masalan: Git va GitHub sirlari - 4-kurs)
+Foydalanuvchi [ 4 ] tugmasini bosdi.
+1-Xabar (Kurs haqida):
+📘 Kurs: Git va GitHub sirlari
+💰 Narxi: Bepul
+⏱ Davomiyligi: 12 ta dars
+
+🎯 Kursda nimalarni o'rganasiz?
+- Versiyalarni boshqarish tizimi nima?
+- Terminal bilan ishlash
+- Branchlar yaratish va merge qilish
+- Jamoa bo'lib GitHub'da ishlash
+
+Holati: ✅ Ochiq (Siz bu kursni o'qishingiz mumkin)
+
+2-Xabar (Darslar ro'yxati - Pagination bilan keladi):
+Darslarni boshlashingiz mumkin. Quyidagi darslardan birini tanlang:
+
+1. Git o'rnatish va sozlash
+2. Repository yaratish (git init)
+3. O'zgarishlarni saqlash (commit)
+4. GitHub bilan bog'lash
+5. Branch'lar bilan ishlash
+
+Tugmalar (Inline Keyboard):
+●	[ 1 ] [ 2 ] [ 3 ] [ 4 ] [ 5 ]
+●	[ ⬅️ Oldingi sahifa ] [ 1/3 ] [ Keyingi sahifa ➡️ ]
+●	[ 🔙 Kurslar ro'yxatiga qaytish ]
+Holat B: Kurs Pullik va Sotib Olinmagan bo'lsa (Masalan: Node.js - 1-kurs)
+Foydalanuvchi [ 1 ] tugmasini bosdi.
+Xabar (Kurs haqida):
+🚀 Kurs: Node.js va Microservislar
+💰 Narxi: 450,000 so'm
+⏱ Davomiyligi: 35 ta dars
+
+🎯 Kursda nimalarni o'rganasiz?
+- High-load loyihalar arxitekturasi
+- Docker va konteynerizatsiya
+- CI/CD jarayonlari
+- Xavfsizlik va optimizatsiya
+
+Holati: ❌ Sotib olinmagan
+
+Tugmalar (Inline Keyboard):
+●	[ 💳 Kursni sotib olish ]
+●	[ 🔙 Kurslar ro'yxatiga qaytish ]
+5. To'lov va Tasdiqlash Jarayoni
+Foydalanuvchi "💳 Kursni sotib olish" tugmasini bosganda ishga tushadi.
+1-Qadam: To'lov ma'lumotlari
+Matn:
+💳 "Node.js va Microservislar" kursini sotib olish.
+
+To'lov uchun karta ma'lumotlari:
+Karta: 8600 1234 5678 9012 (Javokhir)
+Summa: 450,000 so'm
+
+⚠️ Iltimos, to'lovni amalga oshirgandan so'ng, to'lov cheki (skrinshot)ni shu yerga rasm ko'rinishida yuboring.
+
+Tugma: [ ❌ Bekor qilish ] (Agar fikridan qaytsa, state'ni tozalash uchun)
+2-Qadam: Skrinshot yuborilgandan so'ng
+Matn:
+✅ Chek qabul qilindi! 
+Ma'lumotlar adminga tasdiqlash uchun yuborildi. 
+Admin tasdiqlashi bilan kurs "Mening kurslarim" bo'limida ochiladi. Iltimos, kuting...
+
+(Adminga yuboriladigan xabar strukturasi)
+Admin Xabari:
+Yangi to'lov! Foydalanuvchi: @username (ID: 123456789). Kurs: Node.js. [Rasm ilova qilinadi]
+Admin Tugmalari: [ ✅ Tasdiqlash ] [ ❌ Rad etish ]
+6. Dars Oynasi (Video va Materiallar)
+Foydalanuvchi dars ro'yxatidan ma'lum bir darsni (masalan [ 1 ]) tanlaganda.
+Video Yuboriladi (Caption bilan):
+<b>1-Dars: Node.js arxitekturasi qanday ishlaydi?</b>
+
+📝 <b>Izoh:</b>
+Ushbu darsda Node.js ning Event Loop va V8 dvigateli haqida chuqur gaplashamiz.
+
+💡 <b>Ustoz maslahati:</b>
+Video davomida yozilgan kodlarni o'zingiz ham yozib ko'ring. Faqat tomosha qilish yetarli emas!
+
+💻 <b>Kod namunasi:</b>
+<code>
+const http = require('http');
+const server = http.createServer((req, res) => {
+  res.end('Hello JAVOKHIR.DEV');
+});
+server.listen(3000);
+</code>
+
+Tugmalar (Inline Keyboard):
+●	[ ⬇️ Taqdimotni yuklash (PDF) ] (Agar fayl bo'lsa)
+●	[ ⬇️ Source Kod (ZIP) ] (Agar fayl bo'lsa)
+●	[ ⬅️ Oldingi dars ] [ Keyingi dars ➡️ ]
+●	[ 📑 Barcha darslarga qaytish ]
+7. 💼 Mening kurslarim Bo'limi
+Asosiy menyudan tanlanganda, faqat foydalanuvchi sotib olgan va bepul boshlagan kurslari ro'yxati chiqadi.
+Matn (Text):
+💼 Sizning o'quv xonangiz.
+Siz obuna bo'lgan kurslar ro'yxati:
+
+1️⃣ Node.js va Microservislar [Davom etyapti: 5/35 dars]
+2️⃣ Git va GitHub sirlari [Tugallangan: 12/12 dars]
+
+Darslarni davom ettirish uchun kursni tanlang:
+
+Tugmalar (Inline Keyboard):
+●	[ 1 ] [ 2 ]
+●	[ 🔙 Asosiy menyu ]
+(Bu yerdan kurs tanlanganda, to'g'ridan-to'g'ri "4. Kurs Haqida Ma'lumot -> 2-Xabar (Darslar ro'yxati)" ga o'tib ketadi).
+8. 👤 Profil va Sozlamalar Bo'limi
+Foydalanuvchining shaxsiy ma'lumotlari va bot sozlamalari.
+Matn (Text):
+👤 Sizning profilingiz:
+
+🆔 ID raqam: 987654321
+👤 Ism: [Foydalanuvchi Ismi]
+📱 Telefon: +998901234567
+📅 Ro'yxatdan o'tgan sana: 12.05.2023
+
+📊 Statistikangiz:
+- Sotib olingan kurslar: 1 ta
+- Bepul kurslar: 1 ta
+- Ko'rilgan darslar jami: 17 ta
+
+Nimani o'zgartirmoqchisiz?
+
+Tugmalar (Inline Keyboard):
+●	[ ✏️ Ismni o'zgartirish ]
+●	[ 📱 Raqamni yangilash ]
+●	[ 🔔 Bildirishnomalarni o'chirish/yoqish ]
+●	[ 🔙 Asosiy menyu ]
+9. ☎️ Aloqa / Yordam Bo'limi
+Foydalanuvchi muammoga duch kelsa yoki savoli bo'lsa.
+Matn (Text):
+☎️ Aloqa va Texnik Yordam
+
+Agar sizda platforma bo'yicha savollar, to'lov bilan bog'liq muammolar yoki takliflar bo'lsa, biz bilan bog'laning.
+
+🧑‍💻 Admin: @javokhir_dev_admin
+🌐 Rasmiy kanal: @javokhir_dev
+💬 Savol-javob guruhi: @javokhir_dev_community
+
+Shuningdek, savolingizni to'g'ridan-to'g'ri shu yerda botga yozib yuborishingiz mumkin, biz tez orada javob beramiz.
+
+Tugmalar (Inline Keyboard):
+●	[ 📝 Adminga xabar yozish ]
+●	[ ❓ Ko'p so'raladigan savollar (FAQ) ]
+●	[ 🔙 Asosiy menyu ]
+(Agar "Adminga xabar yozish" bosilsa, foydalanuvchidan matn kutiladi va u to'g'ridan-to'g'ri adminga yetkaziladi).
